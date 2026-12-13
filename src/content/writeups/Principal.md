@@ -3,7 +3,7 @@ title: Principal
 machine: Principal
 date: 2026-04-21
 category: [HackTheBox, Linux]
-tags: [nmap, ffuf]
+tags: [CVE, Web, SSH, Misconfiguration]
 difficulty: Medium
 platform: HackTheBox
 os: Linux

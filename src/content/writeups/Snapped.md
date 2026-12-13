@@ -3,7 +3,7 @@ title: Snapped
 machine: Snapped
 date: 2026-04-27
 category: [HackTheBox, Linux]
-tags: [nmap, ffuf]
+tags: [CVE, Web, SSH, Race-Condition]
 difficulty: Hard
 platform: HackTheBox
 os: Linux

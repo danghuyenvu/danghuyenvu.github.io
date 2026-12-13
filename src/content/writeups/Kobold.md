@@ -3,7 +3,7 @@ title: Kobold
 machine: Kobold
 date: 2026-04-07
 category: [HackTheBox, Linux]
-tags: [nmap, ffuf]
+tags: [CVE, Web, Docker, LFI]
 difficulty: Easy
 platform: HackTheBox
 os: Linux

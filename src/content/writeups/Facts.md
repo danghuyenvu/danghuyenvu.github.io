@@ -3,7 +3,7 @@ title: Facts
 machine: Facts
 date: 2026-03-21
 category: [HackTheBox, Linux]
-tags: [nmap, ffuf, johntheripper]
+tags: [CVE, Web, Database, Privilege-Escalation]
 difficulty: Easy
 platform: HackTheBox
 os: Linux

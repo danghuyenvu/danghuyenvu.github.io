@@ -3,7 +3,7 @@ title: TwoMillion
 machine: TwoMillion
 date: 2026-03-24
 category: [HackTheBox, Linux]
-tags: [nmap, ffuf]
+tags: [CVE, Web, RCE, Privilege-Escalation]
 difficulty: Easy
 platform: HackTheBox
 os: Linux

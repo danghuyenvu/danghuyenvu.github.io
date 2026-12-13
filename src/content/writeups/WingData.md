@@ -3,7 +3,7 @@ title: WingData
 machine: WingData
 date: 2026-04-19
 category: [HackTheBox, Linux]
-tags: [nmap, ffuf, metasploit]
+tags: [CVE, Web, FTP, Privilege-Escalation]
 difficulty: Easy
 platform: HackTheBox
 os: Linux

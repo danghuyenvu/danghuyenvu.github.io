@@ -5,7 +5,7 @@ date: 2026-05-24
 category: [HackTheBox, Linux]
 platform: HackTheBox
 os: Linux
-tags: [nmap, linPEAS, Wireshark]
+tags: [CVE, Web, Database, Privilege-Escalation]
 difficulty: Easy
 summary: Reactor is an easy rated box on Hack The Box
 machine_url: https://app.hackthebox.com/machines/Reactor

@@ -3,7 +3,7 @@ title: VariaType
 machine: VariaType
 date: 2026-05-01
 category: [HackTheBox, Linux]
-tags: [nmap, ffuf]
+tags: [CVE, Web, File-Upload, Privilege-Escalation]
 difficulty: Medium
 platform: HackTheBox
 os: Linux

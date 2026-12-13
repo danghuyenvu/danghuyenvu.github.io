@@ -3,7 +3,7 @@ title: CCTV
 machine: CCTV
 date: 2026-04-08
 category: [HackTheBox, Linux]
-tags: [nmap, ffuf, gobuster, sqlmap, hashcat]
+tags: [CVE, Web, SQLi, Credential-Reuse]
 difficulty: Easy
 platform: HackTheBox
 os: Linux

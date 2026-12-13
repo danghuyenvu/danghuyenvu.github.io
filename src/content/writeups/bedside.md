@@ -3,7 +3,7 @@ title: Bedside
 machine: Bedside
 date: 2026-07-24
 category: [HackTheBox, Linux]
-tags: [nmap, burp]
+tags: [CVE, Web, Docker, LFI]
 difficulty: Medium
 platform: HackTheBox
 os: Linux

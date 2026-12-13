@@ -5,7 +5,7 @@ date: 2026-03-10
 category: [HackTheBox, Linux]
 platform: HackTheBox
 os: Linux
-tags: [nmap, linPEAS, Wireshark]
+tags: [FTP, SSH, Credential-Reuse, Privilege-Escalation]
 difficulty: Easy
 summary: Cap is an easy rated box on Hack The Box
 machine_url: https://app.hackthebox.com/machines/Cap

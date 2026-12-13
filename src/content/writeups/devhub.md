@@ -5,7 +5,7 @@ date: 2026-06-01
 category: [HackTheBox, Linux]
 platform: HackTheBox
 os: Linux
-tags: [nmap, linPEAS, Wireshark]
+tags: [CVE, Web, SSH, Misconfiguration]
 difficulty: Medium
 summary: Devhub is a medium rated box on Hack The Box
 machine_url: https://app.hackthebox.com/machines/DevHub
