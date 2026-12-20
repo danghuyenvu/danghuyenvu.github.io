@@ -255,6 +255,7 @@ Since the `Enigma2024!` is the default password for new employee, I tried it aga
 got access to sarah's mailbox.
 Found another vhost: `support_001.enigma.htb` and its corresponding admin credential: `admin:Ne3s4rtars78s`.
 `support_001.enigma.htb` is running an instance of OpenSTAManager version 2.9.8.
+# Getting Foothold
 A brief search for known vulnerabilities against current OpenSTAManager shows two potential CVE:
 ## [CVE-2025-69213](https://radar.cloudflare.com/zero-wire/cves/CVE-2025-69213)
 Exploit the sql injection vulnerability to dump entire database:
@@ -323,6 +324,7 @@ Okay so with the found credentials for haris, I was able to get the shell as har
 Since SSH only allow public key authentication. I created `.ssh/authorized_keys` in haris's home directory
 and inject my public key. They I was able to ssh into the machine as haris.
 
+# Privilege Escalation
 Enumerating internal services, I found an OliveTin instance running on port 1337.
 Checking its configuration at `/etc/OliveTin/config.yaml`:
 ```bash
