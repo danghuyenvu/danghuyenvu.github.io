@@ -88,7 +88,7 @@ function PinnedCard({
   return (
     <a
       href={`${baseUrl}writeups/${w.slug}/`}
-      className="group flex flex-col gap-2 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent"
+      className="group flex h-full flex-col gap-2 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-accent"
     >
       {w.date && (
         <time className="font-mono text-[11px] text-ink-soft">
@@ -105,6 +105,105 @@ function PinnedCard({
         <Meta w={w} />
       </div>
     </a>
+  );
+}
+
+const arrowClass =
+  "flex h-7 w-7 items-center justify-center rounded-md border border-line font-mono text-sm text-ink-soft transition-colors enabled:hover:border-accent enabled:hover:text-ink disabled:opacity-30";
+
+// Single scrolling row, so the section height stays fixed however many are pinned.
+function PinnedRow({
+  items,
+  baseUrl,
+}: {
+  items: WriteupItem[];
+  baseUrl: string;
+}) {
+  const rowRef = useRef<HTMLUListElement>(null);
+  const [canScroll, setCanScroll] = useState({ left: false, right: false });
+
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+
+    const update = () => {
+      const left = row.scrollLeft > 1;
+      const right = row.scrollLeft + row.clientWidth < row.scrollWidth - 1;
+      setCanScroll((prev) =>
+        prev.left === left && prev.right === right ? prev : { left, right },
+      );
+    };
+
+    // Also fires once on observe, which sets the initial state.
+    const observer = new ResizeObserver(update);
+    observer.observe(row);
+    row.addEventListener("scroll", update, { passive: true });
+
+    return () => {
+      observer.disconnect();
+      row.removeEventListener("scroll", update);
+    };
+  }, [items]);
+
+  const scrollByCard = (direction: 1 | -1) => {
+    const row = rowRef.current;
+    const card = row?.firstElementChild;
+    if (!row || !card) return;
+
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 0;
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    row.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
+  return (
+    <>
+      <div className="mb-4 flex min-h-7 items-center justify-between">
+        <h2 className="font-mono text-xs uppercase tracking-widest text-accent">
+          Featured
+        </h2>
+        {(canScroll.left || canScroll.right) && (
+          <div className="flex gap-2">
+            <button
+              type="button"
+              aria-label="Previous featured writeups"
+              disabled={!canScroll.left}
+              onClick={() => scrollByCard(-1)}
+              className={arrowClass}
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              aria-label="More featured writeups"
+              disabled={!canScroll.right}
+              onClick={() => scrollByCard(1)}
+              className={arrowClass}
+            >
+              ›
+            </button>
+          </div>
+        )}
+      </div>
+      <ul
+        ref={rowRef}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto [scrollbar-width:none]"
+      >
+        {items.map((w) => (
+          <li
+            key={w.slug}
+            className="min-w-0 shrink-0 grow basis-[85%] snap-start sm:basis-[45%]"
+          >
+            <PinnedCard w={w} baseUrl={baseUrl} />
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -299,16 +398,9 @@ export default function HomeInteractive({ writeups, baseUrl }: Props) {
         )}
       </div>
 
-      {pinned.length > 0 && !isFiltering && (
+      {pinned.length > 0 && (
         <section className="mb-12">
-          <h2 className="mb-4 font-mono text-xs uppercase tracking-widest text-accent">
-            Featured
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {pinned.map((w) => (
-              <PinnedCard key={w.slug} w={w} baseUrl={baseUrl} />
-            ))}
-          </div>
+          <PinnedRow items={pinned} baseUrl={baseUrl} />
         </section>
       )}
 
