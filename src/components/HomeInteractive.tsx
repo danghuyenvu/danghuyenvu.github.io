@@ -108,6 +108,29 @@ function PinnedCard({
   );
 }
 
+function Stat({
+  label,
+  value,
+  highlight = false,
+}: {
+  label: string;
+  value: number;
+  highlight?: boolean;
+}) {
+  return (
+    <div className="flex min-w-28 flex-1 flex-col-reverse gap-1 rounded-xl border border-line bg-surface px-4 py-3">
+      <dt className="font-mono text-[11px] text-ink-soft">{label}</dt>
+      <dd
+        className={`text-2xl font-semibold leading-none ${
+          highlight ? "text-accent" : "text-ink"
+        }`}
+      >
+        {value}
+      </dd>
+    </div>
+  );
+}
+
 const pill = (active: boolean) =>
   `px-3 py-1 rounded-full border font-mono text-xs transition-colors ${
     active
@@ -130,6 +153,17 @@ export default function HomeInteractive({ writeups, baseUrl }: Props) {
   const categories = useMemo(
     () => [...new Set(all.flatMap((w) => w.categories))].sort(),
     [all],
+  );
+
+  const categoryCounts = useMemo(
+    () =>
+      categories
+        .map((name) => ({
+          name,
+          count: all.filter((w) => w.categories.includes(name)).length,
+        }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name)),
+    [all, categories],
   );
 
   const difficulties = useMemo(() => {
@@ -252,6 +286,17 @@ export default function HomeInteractive({ writeups, baseUrl }: Props) {
           Notes and reports (or maybe drafts) from labs and exercises —
           methodology, findings, and what I learned working through each one.
         </p> */}
+        {all.length > 0 && (
+          <dl
+            aria-label="Writeup statistics"
+            className="mt-5 flex flex-wrap gap-3"
+          >
+            <Stat label="Total writeups" value={all.length} highlight />
+            {categoryCounts.map(({ name, count }) => (
+              <Stat key={name} label={name} value={count} />
+            ))}
+          </dl>
+        )}
       </div>
 
       {pinned.length > 0 && !isFiltering && (
